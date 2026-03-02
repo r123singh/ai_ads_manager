@@ -1,0 +1,783 @@
+<!-- Instagram posts creator using generative AI to different types of posts and ads like a simple post, carousel, story, reel, ads, etc. User can input title, keywords, hashtags, tones, images, videos, and other inputs to generate a post or ad. The homwpage should feature a search bar to search for already created posts and ads. This followed by a horizontal carousel of metrics cards tracking the number of likes, comments, shares, and views for the posts and ads. Following this section a user input section to create a new post or ad. as per the inputs that genai will use to generate the post or ad. -->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- CSS for the page. Beautify the page. Make it look modern and professional like a social media platform. Intuitive and easy to use. Relaxed and friendly instagram theme. -->
+<style>
+    body {
+        /* Beautiful aesthetic gradient background with green, turquoise, and blue colors */
+        background: linear-gradient(135deg, #00a86b, #00c4cc, #007bff);
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box; 
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+    }
+
+    .container {
+        /* beautiful transparent background contrasting with body background. Fonts should be relaxed. Keep it transparent. */
+        background-color: rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);    
+        padding: 20px;  
+        margin: 10px;   
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .header {
+        /* Awesome header with a beautiful gradient background. Make it look like a social media platform. Contrast with body background. */
+        background: linear-gradient(135deg, #00a86b, #00c4cc, #007bff);
+        color: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        border-color: #00a86b;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .header h1 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #fff;
+        text-align: center;
+    }
+    
+    .search-bar {
+        /* beautiful transparent background contrasting with body background. Fonts should be relaxed. Keep it transparent. */
+        background-color: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);    
+        width: 70%;
+    }
+    
+    .search-bar input {
+        width: 70%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #000000;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .search-bar input:hover {
+        border-color: #00a86b;
+        color: #fff;
+    }
+    .search-bar input:focus {
+        border-color: #00a86b;
+        color: #fff;
+    }
+    .search-bar input:active {
+        border-color: #00a86b;
+        color: #fff;
+    }
+    .search-bar input:selected {
+        border-color: #00a86b;
+        color: #fff;
+    }
+    .search-bar button {
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .search-bar button:hover {
+        background-color: #00a86b;
+        color: #fff;
+    }
+    
+    .metrics-carousel {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        margin-bottom: 20px;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 70%;
+        margin: 0 auto;
+    }
+
+    .metrics-card {
+        /* beautiful transparent background contrasting with body background. Fonts should be relaxed. Keep it transparent. */
+        background-color: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        flex: 1;
+        margin: 0 10px;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 70%;
+        cursor: pointer;
+    }
+    .metrics-card:hover {
+        background: linear-gradient(135deg, #00a86b, #00c4cc, #007bff);
+        color: #000000;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-input {
+        /* beautiful transparent background contrasting with body background. Fonts should be relaxed. Keep it transparent. */
+        background-color: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 70%;
+    }
+    .user-input h2 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+    }
+     
+    .user-input input {
+        /* beautiful transparent background contrasting with body background. Fonts should be relaxed. Keep it transparent. */
+        background-color: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #000000;
+        width: 80%;
+        padding: 10px;
+        border-radius: 5px;
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+    .user-input select {
+        /* beautiful transparent background contrasting with body background. Fonts should be relaxed. Keep it transparent. */
+        background-color: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-family: 'Poppins', sans-serif;
+        /* captial letters */
+        text-transform: uppercase;
+        width: 80%;
+        padding: 10px;
+        border-radius: 5px;
+        margin-right: 10px;
+        margin-left: 10px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+            }
+    
+    .user-input button {
+        /* beautiful transparent background contrasting with body background. Fonts should be relaxed. Keep it transparent. */
+
+        background-color: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #000000;
+        /* space between character  */
+        letter-spacing: 1px;
+        /* character height */
+        line-height: 1.5;
+        /* character width */
+        font-family: 'Poppins', sans-serif;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 18px;
+        border-radius: 5px;
+        /* big width button covering the width of the user-input section */
+        width: 80%;
+        /* beautiful gradient background with green, turquoise, and blue colors */
+        background: linear-gradient(135deg, #00a86b, #00c4cc, #007bff);
+        /* place button in the middle of the user-input section */
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+    
+    .post-preview {
+        /* mobile app background theme with instagram colors */
+        background-color: #f0f0f0;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-bottom: 20px;
+        margin-top: 80px;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ccc;
+        width: 100%;
+    }
+   
+    .post-preview h2 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .submit-post-button-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+   
+    .submit-post-button {
+        padding: 10px 20px;
+        border: none;
+        background-color: #007bff;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #333;
+        width: 100%;
+    }
+   
+    .submit-post-button:hover {
+        background-color: #00a86b;
+        color: #fff;
+    }
+    .footer {
+        text-align: center;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+        border: 1px solid #ccc;
+        width: 70%;
+        margin: 0 auto;
+    }
+    .footer p {
+        font-size: 16px;
+        color: #333;
+        background-color: #fff;
+        border: 1px solid #ccc; 
+        border-radius: 5px;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+    .footer a {
+        color: #333;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .android-phone-top-bar {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        width: 100%;
+    }
+    
+    .android-phone-top-bar p     {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+        background-color: transparent;
+    }
+   
+    .android-phone-status-bar {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        height: 10px;
+    } 
+   
+    .uploaded-post-images {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+
+    }
+   
+    .uploaded-image-placeholder {
+        width: 250px;
+        height: 200px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        margin-left: 20px;
+        margin-right: 10px;
+    }
+   
+    #instagram-post-preview-title{
+    border:none;
+    font-family: 'monospace';
+    font-size: 15px;
+    color: #333;
+    background-color: transparent;
+   }    
+   
+   .generated-post-content-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    border:none;
+    margin-left: 20px;
+    margin-right: 20px;
+   }
+   
+   .generated-post-content-container p {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    font-size: 10px;
+    color: #333;
+    background-color: transparent;
+    border:none;
+    font-family: 'Poppins', sans-serif;
+   }
+   /* mark this as important */
+
+   .generated-post-content {
+    /* Instagram Post content based styling of font size, color, background color, border, border radius, padding, margin bottom */
+    font-size: 10px !important  ;
+    color: #333 !important;
+    margin-top: 0px !important;
+    border:none !important;
+    font-family: 'Poppins', sans-serif !important;
+    margin-bottom: 10px !important;
+
+   }
+   .post-preview-instagram-post-icons {
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+    gap: 10px;
+    margin-left: 25px;
+    width: 100%;
+    margin-top: 5px;
+   }
+   
+   .post-preview-instagram-post-icons i {
+    font-size: 10px;
+    color: #333;
+    background-color: transparent;
+   }
+   
+   footer{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+   }
+
+   .footer-links {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+   }    
+   
+   .footer-links a {
+    color: #333;
+    background-color: transparent;
+    text-decoration: none;
+   }    
+   
+   .footer-links a:hover {
+    color: #00a86b;
+    background-color: transparent;
+    text-decoration: none;
+   }
+
+</style>    
+<div class="container">
+    <div class="header">
+        <h1>Instagram Post & Ads Engine <i class="fa-solid fa-camera"></i></h1>
+    </div>
+    
+</div>
+
+<div class="search-bar">
+    <input type="text" placeholder="Search for your created posts and ads">
+    <button><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+</div>
+
+<div class="metrics-carousel">
+    <div class="metrics-card">
+        <h2>Likes <i class="fa-solid fa-heart"></i></h2>
+        <p>2000K</p>
+    </div>
+    <div class="metrics-card">
+        <h2>Comments <i class="fa-solid fa-comment"></i></h2>
+        <p>1000K</p>
+    </div>
+    <div class="metrics-card">
+        <h2>Shares <i class="fa-solid fa-share"></i></h2>
+        <p>1000K</p>
+    </div>
+    <div class="metrics-card">
+        <h2>Views <i class="fa-solid fa-eye"></i></h2>
+        <p>14M</p>
+    </div>
+</div>
+
+<div class="user-input">
+    <form>
+        <h2><i class = "fa-solid fa-paper-plane"></i> Create a new post or ad <i class="fa-solid fa-plus"></i></h2>
+        <select id="selected-post-type" class="selected-post-type">
+            <option value="1">simple post</option>
+            <option value="2">carousel</option>
+            <option value="3">story</option>
+            <option value="4">reel</option>
+            <option value="5">ads</option>
+        </select>
+        <select id="selected-user-tones-input">
+            <option value="1">funny</option>
+            <option value="2">serious</option>
+            <option value="3">inspiring</option>
+            <option value="4">educational</option>
+            <option value="5">motivational</option>
+            <option value="6">humorous</option>
+            <option value="7">witty</option>
+            <option value="8">casual</option>
+            <option value="9">professional</option>
+            <option value="10">creative</option>    
+        </select>
+        <input id="user-post-input" type="text" placeholder="Title">
+        <input id="user-keywords-input" type="text" placeholder="keywords for example: travel, food, fashion, etc.">
+        <input id="user-hashtags-input" type="text" placeholder="hashtags for example: #travel, #food, #fashion, etc.">
+        <input type="file" placeholder="Images" file-icon="fa-solid fa-arrow-left" multiple accept="image/*" id="user-input-images"> 
+        <input type="file" placeholder="Videos" file-icon="fa-solid fa-arrow-left" multiple accept="video/*" id="user-input-videos">
+        <!-- beatuiful authentic looking button below the form -->
+        <button id="generate-post-button" class="generate-post-button" type="submit"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Facebook_f_logo_%282019%29.svg/1200px-Facebook_f_logo_%282019%29.svg.png" alt="facebook logo" style="width: 20px; height: 20px;">  Generate Post  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuy9ucswKvd8dPqg9CvrmJiEH5ngED9xLgrQ&s" alt="google gemini logo" style="width: 20px; height: 20px; background-color: transparent;" tooltip="powered by google gemini"></button>
+    </form>
+    <!-- Post preview section appearing on right side of the input form containing tile, title, keywords, hashtags, tones, images, videos, and a button to edit the post -->
+    <div class="post-preview" data-media-id="1234567890" data-instagram-access-token="IGAANLjHTsJARBZAFBzTnAtTjZAyMFhjcE1BUFhIWDFhWkRVdDJFSTFTMUlEc2ZAxcmhOMTFIQWl3RFMxcDczSEI3Rjh4aXdSeExCWE1iRld1alNDMEhYWV9CZAExKcEpYSGZAzb1ktMnZAtTUV1QW15RmdDdEJOY2lpZAWRMOHNhLVFTVQZDZD">
+        <!-- android phone status bar    -->
+        <div class="android-phone-status-bar">
+            <i class="fa-solid fa-wifi"></i>
+            <i class="fa-solid fa-battery-full"></i>
+            <i class="fa-solid fa-signal"></i>
+            <i class="fa-solid fa-clock"></i>
+        </div>
+        <!-- android phone top bar -->
+        <div class="android-phone-top-bar">
+            <div class="android-phone-top-bar-left">
+                <i class="fa-solid fa-arrow-left"></i>
+            </div>
+            <p id="instagram-post-preview-title" style="font-style: italic;">Instagram Post</p>
+            <div class="android-phone-top-bar-right">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </div>
+            <div class="android-phone-top-bar-center">
+
+            </div>
+        </div>
+        <div class="uploaded-images" id="uploaded-post-images">
+            <!-- image placeholder -->
+            <img src="https://www.lookoutmv.com/wp-content/plugins/instagram-feed/img/thumb-placeholder.png" width="250px" height="200px" alt="uploaded image" class="uploaded-image-placeholder">
+            <!-- dynamically add images to the post preview -->
+        </div>
+        <div class="uploaded-videos" id="uploaded-post-videos"   >    
+            <!-- dynamically add videos to the post preview -->
+        </div>
+        <!-- Instagram post like, comment, share icons -->
+        <div class="post-preview-instagram-post-icons">
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-comment"></i>
+            <i class="fa-solid fa-share"></i>
+        </div>
+        <div class="generated-post-content-container">
+            <p id="generated-post-content-placeholder" class="generated-post-content">Hello everyone! This is a sample generated Instagram post, reel, story, carousel, or ads. Share, like, comment, and follow me!</p>
+            <p id="generated-post-content" class="generated-post-content" style="display: none;"></p>
+        </div>
+        <div class="submit-post-button-container">
+            <button class="submit-post-button"><i class="fa-solid fa-paper-plane"></i>Submit Post</button>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>Copyright 2025 Ads Booster</p>
+    <div class="footer-links">
+        <a href="https://www.instagram.com/adsbooster"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/adsbooster"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.twitter.com/adsbooster"><i class="fa-brands fa-twitter"></i></a>
+    </div>
+</div>
+<script>
+    const submitPostButton = document.querySelector('#submit-post-button');
+    const instagramPostPreviewTitle = document.querySelector('#instagram-post-preview-title');
+    const selectedPostType = document.querySelector('#selected-post-type');
+    // call on page load itself
+    selectedPostType.addEventListener('change', function(event) {
+        event.preventDefault();
+        const selectedPostTypeValue = selectedPostType.value;
+            console.log("selectedPostTypeValue: " + selectedPostTypeValue);
+            if (selectedPostTypeValue == 1) {
+                instagramPostPreviewTitle.innerHTML = "Instagram" + " " + "Post";
+            } else if (selectedPostTypeValue == 2) {
+                instagramPostPreviewTitle.innerHTML = "Instagram" + " " + "Carousel";
+            } else if (selectedPostTypeValue == 3) {
+                instagramPostPreviewTitle.innerHTML = "Instagram" + " " + "Story";
+            } else if (selectedPostTypeValue == 4) {
+                instagramPostPreviewTitle.innerHTML = "Instagram" + " " + "Reel";
+            } else if (selectedPostTypeValue == 5) {
+                instagramPostPreviewTitle.innerHTML = "Instagram" + " " + "Ads";
+            }
+    }); 
+
+    document.addEventListener('DOMContentLoaded', function() {
+        selectedPostType.value = 1;
+    });
+    // add event listeners to the post preview section
+    const postPreview = document.querySelector('.post-preview');
+    postPreview.addEventListener('click', function(event) {
+        event.preventDefault();
+    });
+
+    const generatePostButton = document.querySelector('#generate-post-button');
+    generatePostButton.addEventListener('click', function(event) {
+        event.preventDefault();
+        // generate post using generative AI
+        gemini_generate_post();
+        });
+
+    async function gemini_generate_post() {
+        // get user input
+        const selectedPostType = document.querySelector('#selected-post-type').value;
+        const title = document.querySelector('#user-post-input').value;
+        const keywords = document.querySelector('#user-keywords-input').value;
+        const hashtags = document.querySelector('#user-hashtags-input').value;
+        const tones = document.querySelector('#selected-user-tones-input').value;
+        const generatedPostContentPlaceholder = document.querySelector('#generated-post-content-placeholder');
+        const generatedPostContent = document.querySelector('#generated-post-content');
+        generatedPostContent.style.display = 'none';
+        const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyDmmMYvRyyJ9gy3TXvwPDuZ7B_O5oQPVaY', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }, 
+            body: JSON.stringify({
+                "contents": [
+                    {
+                        "parts": [
+                            {   
+                                "text": "You are a instagram post creator, you will generate a post for the user based on the user's input. The post should be 280 characters or less. The post should be in the style of instagram. The post should be in the language of the user. The post should be in the tone of the user. Only 1 post should be generated at a time. Output should be in JSON format. Output should be in the following format: {generatedPostTitle: generatedPostTitle, generatedPostContent: generatedPostContent, postType: postType}"
+                            },
+                            {
+                                "text": "Here is the user's input: Post Type: " + selectedPostType + " Title: " + title + " Keywords: " + keywords + " Hashtags: " + hashtags + " Tones: " + tones
+                            }
+                        ]
+                    }
+                ]
+            })
+        })
+        const data = await response.json();
+        console.log("API response: " + data);
+        let generatedPost = data.candidates[0].content.parts[0].text;
+        console.log("generatedPost: " + generatedPost);
+        if (generatedPost.includes("```json")) {
+            generatedPost = generatedPost.replace("```json", "").replace("```", "");
+        }   
+        generatedPost = JSON.parse(generatedPost);
+        console.log("JSON formatted generatedPost: " + generatedPost);
+        generatedPostContentPlaceholder.style.display = 'none';
+        // display post preview
+        const postPreview = document.querySelector('.post-preview');
+        postPreview.style.display = 'block';
+        // add post preview to the post preview section
+        generatedPostContent.innerHTML = generatedPost.generatedPostTitle + " " + generatedPost.generatedPostContent;
+        generatedPostContent.style.display = 'block';
+    }
+
+    // Track images beings uploaded by the user and add them to the post preview
+    const userInputImages = document.querySelector('#user-input-images');
+    userInputImages.addEventListener('change', function(event) {
+        event.preventDefault();
+        const uploadedImages = event.target.files;
+        console.log("uploadedImages: " + uploadedImages);
+        // add uploaded images to the post preview
+        const uploadedImagesContainer = document.querySelector('.uploaded-images');
+        uploadedImagesContainer.innerHTML = '';
+        for (const image of uploadedImages) {
+            const imgElement = document.createElement('img');
+            imgElement.src = URL.createObjectURL(image);
+            imgElement.alt = "uploaded image";
+            imgElement.classList.add('uploaded-image-placeholder');
+            uploadedImagesContainer.appendChild(imgElement);    
+        }
+    });
+
+    // Track videos being uploaded by the user and add them to the post preview
+    const userInputVideos = document.querySelector('#user-input-videos');
+    userInputVideos.addEventListener('change', function(event) {
+        event.preventDefault();
+        const uploadedVideos = event.target.files;
+        console.log("uploadedVideos: " + uploadedVideos);
+        // add uploaded videos to the post preview
+        const uploadedVideosContainer = document.querySelector('.uploaded-videos');
+        uploadedVideosContainer.innerHTML = '';
+        for (const video of uploadedVideos) {
+            const videoElement = document.createElement('video');
+            videoElement.src = URL.createObjectURL(video);
+            videoElement.alt = "uploaded video";
+            uploadedVideosContainer.appendChild(videoElement);
+        }   
+    });
+    
+    // submit post to instagram
+    submitPostButton.addEventListener('click', function(event) {
+        event.preventDefault();
+        // Instagram API to create a post
+        submitPostToInstagram();
+    });
+
+    async function submitPostToInstagram() {
+        // Instagram API to create a post
+        const generatedPostContent = document.querySelector('#generated-post-content').innerHTML;
+        const uploadedImages = document.querySelector('.uploaded-images');
+        const instagramAccessToken = document.querySelector('.post-preview').getAttribute('data-instagram-access-token');
+        const INSTAGRAM_BUSINESS_ACCOUNT_ID = "17841473390866856";
+        const response = await fetch('https://graph.facebook.com/v17.0/INSTAGRAM_BUSINESS_ACCOUNT_ID/media', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + instagramAccessToken
+            },
+            body: JSON.stringify({
+                "caption": generatedPostContent.innerHTML,
+                "media_type": "IMAGE",
+                "media_url": uploadedImages[0].src
+            })
+        });
+        const data = await response.json();
+        console.log("API response: " + data);
+        const media_id = data.id;
+        console.log("media_id: " + media_id);
+        // update the post preview with the media_id
+        const postPreview = document.querySelector('.post-preview');
+        postPreview.setAttribute('data-media-id', media_id);
+
+        // Instagram API to publish a post
+        const publishPostResponse = await fetch('https://graph.facebook.com/v17.0/INSTAGRAM_BUSINESS_ACCOUNT_ID/media_publish', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + instagramAccessToken
+            },
+            body: JSON.stringify({
+                "creation_id": media_id,
+                "access_token": instagramAccessToken
+            })
+        });
+        const publishPostData = await publishPostResponse.json();
+        console.log("publishPostData: " + publishPostData);
+    }   
+    
+    // share on instagram given the media_id is already in the post preview
+    shareOnInstagram();
+    function shareOnInstagram() {
+
+        // share on instagram
+        const shareOnInstagramButton = document.querySelector('#share-on-instagram-button');
+        shareOnInstagramButton.addEventListener('click', async function(event) {
+            event.preventDefault();
+            // get media_id from the post preview
+            const media_id = document.querySelector('.post-preview').getAttribute('data-media-id');
+            console.log("media_id: " + media_id);
+            // get instagramAccessToken from the post preview
+            const instagramAccessToken = document.querySelector('.post-preview').getAttribute('data-instagram-access-token');
+            const INSTAGRAM_BUSINESS_ACCOUNT_ID = "17841473390866856";
+            const INSTAGRAM_BUSINESS_ACCOUNT_USERNAME = "duopo_lywins";
+            const INSTAGRAM_BUSINESS_ACCOUNT_PASSWORD = "adsbooster";
+            const INSTAGRAM_BUSINESS_ACCOUNT_EMAIL = "duopo_lywins@gmail.com";
+            const INSTAGRAM_BUSINESS_ACCOUNT_PHONE = "+1234567890";
+            const INSTAGRAM_BUSINESS_ACCOUNT_NAME = "Duopo Lywins";
+            const INSTAGRAM_BUSINESS_ACCOUNT_PROFILE_PICTURE = "https://www.adsbooster.com/profile_picture.jpg";
+            const INSTAGRAM_BUSINESS_ACCOUNT_PROFILE_PICTURE_URL = "https://www.adsbooster.com/profile_picture.jpg";
+            const INSTAGRAM_BUSINESS_ACCOUNT_PROFILE_PICTURE_URL_HTTPS = "https://www.adsbooster.com/profile_picture.jpg";
+            const INSTAGRAM_BUSINESS_ACCOUNT_PROFILE_PICTURE_URL_HTTP = "http://www.adsbooster.com/profile_picture.jpg";           
+
+            // call instagram api to share on instagram
+            const response = await fetch('https://graph.facebook.com/v17.0/INSTAGRAM_BUSINESS_ACCOUNT_ID/media_publish', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + instagramAccessToken
+                },
+                body: JSON.stringify({
+                    "creation_id": media_id,
+                    "access_token": instagramAccessToken
+                })
+            });
+            const shareOnInstagramData = await shareOnInstagramResponse.json();
+            console.log("shareOnInstagramData: " + shareOnInstagramData);
+            // update shareOnInstagramButton
+            shareOnInstagramButton.innerHTML = "Shared on Instagram" + " " + "<i class='fa-solid fa-thumbs-up'></i>";
+            // update shareOnInstagramButton text color to green
+            shareOnInstagramButton.style.color = "green";
+        });
+    }
+</script>

@@ -1,0 +1,113 @@
+ADS manager Project - Product Requirements Document
+
+1. Project Overview- GenAI driven centralised ads manager for all social media platforms including Facebook, Instagram, Twitter, LinkedIn, and TikTok.
+
+2. Core Functionalities
+
+2.1. User Authentication
+
+2.2. User Management
+
+2.3. Ads Management
+
+2.4. Ads Scheduling
+
+2.5. Ads Reporting
+
+3. Technologies to be used - Javascript, HTML, OpenAI APIs, Gemini APIs, Instagram Graph API, Facebook Ads API, Twitter Ads API, LinkedIn Ads API, TikTok Ads API
+
+4. Project Code Structure -
+    - src/
+        - components/
+            - Header.js
+            - Footer.js
+            - Main.js
+            - Login.js
+            - Register.js
+        - pages/
+            - Home.js
+            - Login.js
+            - Register.js
+        - utils/
+            - api.js
+            - constants.js  
+        - App.js
+        - index.js
+        - index.css
+        - main.css
+        - report.css
+        - report.js
+
+5. Tell the client what you will deliver and how it benefits them.- 
+    - A centralised ads manager for all social media platforms with a single dashboard to manage all ads. Unique features including - GenAI driven ads manager with prompt engineering to create ads for all social media platforms, Schedule ads for future posts, Report on ads performance, and more.
+
+6. Pricing Tiers -
+    - Free Tier - Free to use
+        - Delivery days - 1
+        - Number of ads - 1
+        - Number of platforms - 1
+        Service Tier options - 
+            -Target audience research - yes
+            -Automated feeds ads - yes
+            -Automated ads scheduling - yes
+            -Automated ads reporting - yes
+            -Automated ads optimisation - yes
+    - Pro Tier - $10/month
+        - Delivery days - 1
+        - Number of ads - 1
+        - Number of platforms - 1
+    - Enterprise Tier - $100/month
+        - Delivery days - 1
+        - Number of ads - 1
+        - Number of platforms - 1
+7. Project Images -
+    - Home Page -
+    - Login Page -
+    - Register Page -
+    - Ads Manager Page -
+        - LinkedIn
+        - Facebook
+        - Twitter
+        - Instagram
+        - TikTok
+    - Ads Reporting Page -
+        - LinkedIn
+        - Facebook
+        - Twitter
+        - Instagram
+
+Client requirements -
+    Q1. Define what you need from your client upfront
+    After a client purchases your project, they will be required to answer questions you define before the contract officially starts. for example - do you have any preferred styles for your illustrations? 
+
+    A1. For this project, we need the following from the client -
+        - Preferred styles for the illustrations, logos, etc.
+        - Channels used for campaigning,  posts ,promotions apart from the ones mentioned in the project overview.
+        - Target audience for the campaign
+        - Budget for the campaign
+        - Campaign duration
+        - Campaign goals
+        - Campaign metrics
+        - Any other specific requirements
+
+Briefly explain what sets you and your project apart.
+
+Project is new age AI, GenAI driven product made by a team of experienced professionals in the field of AI and social media marketing. It aims to provide a one stop solution for all social media marketing needs. It guarantees to deliver the best results in terms of engagement, reach, and ROI. Offers a unique analytics dynamic dashboard experience tracking the performance of the campaign in real time. 
+Operates on multiple models of AI, Gemini, OpenAI, Anthropic, etc. with automatic switch over to the best model based on the performance of the campaign. Omnichannel support for all social media platforms including Facebook, Instagram, Twitter, LinkedIn, and TikTok. Future support through Agentic AI features for each stage of campaign management from campaign planning to post creation and scheduling.
+
+Q3. What is the timeline for the project?
+The due date for your project is defined by the number of days to deliver, starting from when the client submits these requirements.
+
+A3. The timeline for the project is 10 days.
+
+
+# List steps involved in delivering the project 
+
+1. Client purchases the project and sends requirements.
+
+2.You complete the project following the steps that you add here - Check off steps in the project workroom to keep your client up-to-date on the progress.
+    - Define the project scope and deliverables - Receive, client requirements, define the project scope and deliverables.
+
+3. Client reviews and approves your work, and you get paid - Your client may request revisions before approving the work.
+
+4. Ask for feedback and make improvements - If the client is happy with the work, ask for feedback and make improvements.

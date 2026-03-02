@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Post Creator AI</title>
+    <style>
+        :root {
+            --primary-color: #FE2C55;
+            --secondary-color: #25F4EE; 
+            --dark-bg: #121212;
+            --light-text: #ffffff;
+            --gradient: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--dark-bg);
+            color: var(--light-text);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a1a1a, var(--dark-bg));
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            animation: slideUp 1s ease-in;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .cta-button {
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .primary-cta {
+            background: var(--gradient);
+            border: none;
+            color: white;
+        }
+
+        .secondary-cta {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            background: #1a1a1a;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>Create Viral TikTok Posts in Seconds with AI!</h1>
+        <p>Generate trending videos, captions, hashtags & effects—all in one AI-powered tool!</p>
+        <div class="cta-buttons">
+            <button class="cta-button primary-cta" onclick="window.location.href='/tiktok_post.html'">Get Started for Free</button>
+            <button class="cta-button secondary-cta">Sign Up with TikTok</button>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>🎬 AI-Powered Video Generation</h3>
+            <p>Convert text prompts into engaging short videos instantly</p>
+        </div>
+        <div class="feature-card">
+            <h3>✍️ Smart Captions & Hashtags</h3>
+            <p>Generate viral captions & trending hashtags automatically</p>
+        </div>
+        <div class="feature-card">
+            <h3>🎶 AI Music & Sound Sync</h3>
+            <p>Get trending sound suggestions and auto-sync your videos</p>
+        </div>
+        <div class="feature-card">
+            <h3>📊 Auto Post Scheduling</h3>
+            <p>Post at optimal times for maximum reach and engagement</p>
+        </div>
+        <div class="feature-card">
+            <h3>🚀 Engagement Booster</h3>
+            <p>AI-powered hooks & CTAs to increase your views</p>
+        </div>
+    </section>
+</body>
+</html>
