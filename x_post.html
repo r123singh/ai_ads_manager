@@ -278,7 +278,7 @@
         // generate post using gemini 1.5 flash
         async function generatePost() {
             const post = postTextarea.value;
-            const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyDmmMYvRyyJ9gy3TXvwPDuZ7B_O5oQPVaY', {
+            const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=GEMINI_API_KEY', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
